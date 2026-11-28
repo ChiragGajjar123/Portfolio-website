@@ -4,12 +4,11 @@
 
 1. Prefer Bootstrap classes for browser UI layout, spacing, typography, color, borders, forms, buttons, and responsive behavior whenever Bootstrap meets the requirement. Open Graph `ImageResponse` artwork may use inline styles because it is rendered as an image.
 2. Add custom CSS only when Bootstrap cannot meet a required design or behavior. Use unique `cg-*` names for custom classes, and keep component-specific styles in a co-located CSS Module.
-3. Keep vendored Bootstrap 5.3.8 rules, shared theme tokens, and global custom styles together in `app/assets/css/bootstrap.scss`, imported directly by `app/layout.tsx` and compiled by Next.js. Do not add the Bootstrap npm package, generate/copy/import `bootstrap.css`, or create a separate common stylesheet.
-4. Keep authored theme tokens in exactly two blocks: `:root` for default/light values and `.dark` for dark-mode overrides. Do not add `.light` or `[data-bs-theme]` selectors to authored token blocks; Bootstrap's generated selectors are framework output.
-5. Use CSS variables for values in authored custom CSS. Store shared tokens in the shared Sass source and component-specific values in that component's CSS Module. Token declarations may contain concrete values.
-6. Write default custom styles without a theme wrapper and scope dark-specific overrides under `.dark`.
-7. Do not use CSS priority modifiers; resolve conflicts with appropriate specificity.
-8. Use `backdrop-filter` only; do not add `-webkit-backdrop-filter` declarations.
+3. Keep authored theme tokens in exactly two blocks: `:root` for default/light values and `.dark` for dark-mode overrides. Do not add `.light` or `[data-bs-theme]` selectors to authored token blocks; Bootstrap's generated selectors are framework output.
+4. Use CSS variables for values in authored custom CSS. Store shared tokens in the shared Sass source and component-specific values in that component's CSS Module. Token declarations may contain concrete values.
+5. Write default custom styles without a theme wrapper and scope dark-specific overrides under `.dark`.
+6. Do not use CSS priority modifiers; resolve conflicts with appropriate specificity.
+7. Use `backdrop-filter` only; do not add `-webkit-backdrop-filter` declarations.
 
 ## Git and publishing instructions
 

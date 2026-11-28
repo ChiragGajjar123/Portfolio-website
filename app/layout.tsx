@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import './assets/css/bootstrap.scss'
+import './assets/css/global.scss'
 import SiteChrome from './site-chrome'
 import Footer from './footer'
 import StructuredData from './structured-data'
