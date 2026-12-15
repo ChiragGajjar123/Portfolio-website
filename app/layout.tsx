@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   category: 'Software Engineering',
   keywords: [
     'Chirag Gajjar', 'software engineer', 'software developer', 'Gandhinagar', 'Gujarat', 'India',
-    'Angular developer', 'React developer', 'Next.js developer', 'TypeScript', 'Node.js', 'AWS',
+    'Angular developer', 'React developer', 'Vue developer', 'Next.js developer', 'TypeScript', 'Node.js', 'AWS',
     'frontend engineer', 'full stack engineer'
   ],
   alternates: { canonical: '/' },

@@ -6,11 +6,11 @@ import { siteUrl, resumeUrl, resumeFileName, ogImage, ogImageAlt } from './site-
 import styles from './page.module.scss'
 
 export const metadata: Metadata = {
-  title: 'Software Engineer Portfolio — Angular, React & Node.js',
+  title: 'Software Engineer Portfolio — Angular, React, Vue & Node.js',
   description: 'Explore Chirag Gajjar’s software engineering portfolio: 7+ years building web applications, enterprise SaaS interfaces, Node.js services, and cloud platforms.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Software Engineer Portfolio — Angular, React & Node.js',
+    title: 'Software Engineer Portfolio — Angular, React, Vue & Node.js',
     description: '7+ years delivering scalable web platforms, Node.js microservices, and modern interfaces.',
     url: siteUrl,
     type: 'website',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Software Engineer Portfolio — Angular, React & Node.js',
+    title: 'Software Engineer Portfolio — Angular, React, Vue & Node.js',
     description: '7+ years building scalable web applications, Node.js services, and cloud platforms.',
     images: [{ url: '/opengraph-image', alt: ogImageAlt }]
   }
@@ -36,8 +36,42 @@ const profileStructuredData = {
 }
 
 const metrics = [
-  { value: '7+', label: 'Years of Commercial Experience', sub: 'Enterprise & SaaS Products', color: 'text-primary' },
-  { value: 'Node', label: 'Express 5 API', sub: 'Cluster Mode Process Scaling', color: 'text-success' }
+  {
+    value: '7+',
+    label: 'Years of Experience',
+    sub: 'Enterprise & SaaS Products',
+    tone: 'primary',
+    accent: 'blue',
+    href: '/experience',
+    icon: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>
+  },
+  {
+    value: 'Frontend',
+    label: 'Angular · React · Vue',
+    sub: 'Next.js, TypeScript & SCSS',
+    tone: 'danger',
+    accent: 'red',
+    href: '/skills?category=frontend',
+    icon: <><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></>
+  },
+  {
+    value: 'Backend',
+    label: 'Node.js · Express 5',
+    sub: 'Cluster Mode & REST APIs',
+    tone: 'success',
+    accent: 'green',
+    href: '/skills?category=backend',
+    icon: <><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></>
+  },
+  {
+    value: 'Database',
+    label: 'MongoDB · PostgreSQL',
+    sub: 'Redis, Supabase & Neon',
+    tone: 'warning',
+    accent: 'yellow',
+    href: '/skills?category=databases',
+    icon: <><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></>
+  }
 ]
 
 const projects = [
@@ -48,7 +82,7 @@ const projects = [
 ]
 
 const domains = [
-  { title: 'Frontend & Frameworks', tone: 'primary', desc: 'HTML, CSS, SCSS, Bootstrap, Tailwind CSS, JavaScript, TypeScript, Angular, React, Next.js.', pills: ['Angular', 'React', 'Next.js', 'TypeScript', 'SCSS'], icon: <><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></> },
+  { title: 'Frontend & Frameworks', tone: 'primary', desc: 'HTML, CSS, SCSS, Bootstrap, Tailwind CSS, JavaScript, TypeScript, Angular, React, Vue, Next.js.', pills: ['Angular', 'React', 'Vue', 'Next.js', 'TypeScript', 'SCSS'], icon: <><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></> },
   { title: 'Backend & Protocols', tone: 'success', desc: 'Node.js, Express 5, Docker, WebSockets, REST APIs, multi-core cluster scaling.', pills: ['Node Express', 'Cluster Mode', 'Microservices', 'WebSockets', 'REST APIs', 'Docker'], icon: <><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></> },
   { title: 'Cloud & DevOps', tone: 'danger', desc: 'AWS (EC2, RDS, Lambda, SES, API Gateway, CloudFormation SAM, Amplify), GitHub Actions (CI/CD), Vercel, Netlify, Render.', pills: ['AWS SAM', 'AWS Lambda', 'AWS SES', 'GitHub Actions', 'Vercel', 'Render'], icon: <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/> },
   { title: 'Databases & Caching', tone: 'warning', desc: 'MongoDB Atlas, PostgreSQL (AWS RDS), Redis (caching & distributed rate limiting), Supabase, Neon Postgres.', pills: ['PostgreSQL', 'MongoDB Atlas', 'Redis Caching', 'AWS RDS', 'Supabase', 'Neon'], icon: <><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></> },
@@ -63,9 +97,9 @@ export default function Home() {
     <section className={`text-center mx-auto col-lg-10 ${styles['cg-home-hero']}`}>
       <div className="mb-4"><span className="badge rounded-pill d-inline-flex align-items-center gap-2 px-3 py-2 fw-medium bg-primary-subtle text-primary-emphasis border border-primary-subtle"><span className="cg-pulse-dot"/>Available for Software Engineering Roles</span></div>
       <h1 className="display-5 fw-bold mb-4">Architecting Scalable Web Systems &amp; <span className="text-primary">Modern Dynamic User Experiences</span></h1>
-      <p className={`text-body-secondary mx-auto mb-4 col-lg-10 small ${styles['cg-home-summary']}`}>I am <strong>Chirag Gajjar</strong>, a Software Engineer with <strong>7+ years of experience</strong> delivering resilient web applications with <strong>Angular</strong>, <strong>React</strong>, and <strong>CSS</strong> across <strong>Frontend</strong>, <strong>Frameworks</strong>, <strong>Backend &amp; Protocols</strong>, <strong>Databases &amp; Caching</strong>, <strong>Cloud &amp; DevOps</strong>, and <strong>E-commerce</strong>. Harnessing modern AI tools (Cursor, Augment, ChatGPT) to accelerate engineering cycles and ship production-grade software.</p>
+      <p className={`text-body-secondary mx-auto mb-4 col-lg-10 small ${styles['cg-home-summary']}`}>I am <strong>Chirag Gajjar</strong>, a Software Engineer with <strong>7+ years of experience</strong> delivering resilient web applications with <strong>Angular</strong>, <strong>React</strong>, <strong>Vue</strong>, and <strong>CSS</strong> across <strong>Frontend</strong>, <strong>Frameworks</strong>, <strong>Backend &amp; Protocols</strong>, <strong>Databases &amp; Caching</strong>, <strong>Cloud &amp; DevOps</strong>, and <strong>E-commerce</strong>. Harnessing modern AI tools (Cursor, Augment, ChatGPT) to accelerate engineering cycles and ship production-grade software.</p>
       <div className="d-flex flex-wrap justify-content-center gap-3 mb-5"><Link scroll={false} href="/projects" className="btn fw-semibold px-4 py-2 rounded-3 btn-primary cg-button-primary">Explore Projects <ArrowRightIcon className="ms-2"/></Link><a href={resumeUrl} download={resumeFileName} className="btn fw-semibold px-4 py-2 rounded-3 btn-outline-secondary cg-button-glass"><DownloadIcon/>Resume</a><Link scroll={false} href="/contact" className="btn fw-semibold px-4 py-2 rounded-3 btn-outline-secondary cg-button-glass">Get in Touch</Link></div>
-      <div className="row g-3 justify-content-center">{metrics.map(metric => <div key={metric.label} className="col-12 col-sm-6 col-md-5"><div className="cg-glass-surface rounded-4 p-3 text-center h-100"><div className={`fs-3 fw-bold mb-1 ${metric.color}`}>{metric.value}</div><div className="small fw-medium mb-1">{metric.label}</div><div className={`text-body-secondary ${styles['cg-home-metric-sub']}`}>{metric.sub}</div></div></div>)}</div>
+      <div className="row g-3 justify-content-center">{metrics.map(metric => <div key={metric.value} className="col-12 col-sm-6 col-lg-3"><Link scroll={false} href={metric.href} className="text-decoration-none text-reset d-block h-100"><div className={`cg-glass-surface rounded-4 p-3 text-center h-100 ${styles['cg-home-metric-card']} ${styles[`cg-home-metric-accent-${metric.accent}`]}`}><div className={`d-inline-flex align-items-center justify-content-center mb-2 text-${metric.tone}`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{metric.icon}</svg></div><div className={`fs-4 fw-bold mb-1 text-${metric.tone}`}>{metric.value}</div><div className="small fw-semibold mb-1">{metric.label}</div><div className={`text-body-secondary ${styles['cg-home-metric-sub']}`}>{metric.sub}</div></div></Link></div>)}</div>
     </section>
     <section className="mb-5 mt-5"><div className="text-center mb-5 mx-auto col-lg-8"><span className="badge rounded-pill px-3 py-1 mb-3 fw-medium bg-primary-subtle text-primary-emphasis border border-primary-subtle text-uppercase">Production Implementations</span><h2 className="fw-bold mb-3">Featured Engineering Showcase</h2><p className="text-body-secondary">Direct repositories, deployed single-page applications, and scalable web platforms built with modern stacks.</p></div><div className="row g-4 mb-4">{projects.map(project => <div key={project.title} className="col-12 col-lg-6"><article className={`cg-glass-surface rounded-4 p-4 h-100 ${styles['cg-home-project-card']} ${styles[`cg-home-project-accent-${project.accent}`]}`}><div className="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2"><div className="d-flex flex-wrap gap-2">{project.badges.map(badge => <span key={badge.text} className={`badge rounded-pill fw-medium ${styles[`cg-home-project-badge-${badge.tone}`]}`}>{badge.text}</span>)}</div><a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-icon cg-button-icon p-0 flex-shrink-0" title="Live Demo"><ExternalIcon/></a></div><h3 className="fs-5 fw-semibold mb-1">{project.title}</h3><p className="text-body-secondary mb-2 small">{project.stack}</p><p className="text-body-secondary mb-3 small lh-base">{project.desc}</p><div className="d-flex flex-wrap gap-2 mb-3">{project.techs.map(tech => <span key={tech} className={`badge rounded-3 border bg-body-tertiary ${styles['cg-home-tech-badge']}`}>{tech}</span>)}</div><div className="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 border-top border-secondary-subtle"><a href={project.url} target="_blank" rel="noopener noreferrer" className="fw-semibold small text-decoration-none link-primary">Live App →</a><div className="d-flex gap-2">{project.repos.map(repo => <a key={repo.url} href={repo.url} target="_blank" rel="noopener noreferrer" className={`badge rounded-pill fw-medium text-decoration-none bg-body-tertiary border cg-badge-neutral ${styles['cg-home-project-repo']}`}>{repo.label}</a>)}</div></div></article></div>)}</div><div className="text-center"><Link scroll={false} href="/projects" className="btn fw-semibold px-4 py-2 rounded-3 btn-outline-secondary cg-button-glass">Explore All 4 Production Projects <ArrowRightIcon className="ms-2" size={14}/></Link></div></section>
     <section className="mb-5 mt-5"><div className="text-center mb-5 mx-auto col-lg-8"><span className="badge rounded-pill px-3 py-1 mb-3 fw-medium bg-primary-subtle text-primary-emphasis border border-primary-subtle text-uppercase">Technical Capabilities</span><h2 className="fw-bold mb-3">Core Engineering Domains</h2><p className="text-body-secondary">Complete mastery across the modern software lifecycle from responsive UI systems to scalable backend services and cloud infrastructure.</p></div><div className="row g-4">{domains.map(domain => <div key={domain.title} className="col-12 col-sm-6 col-lg-4"><article className="cg-glass-surface rounded-4 p-4 h-100"><div className={`d-flex align-items-center justify-content-center rounded-3 mb-3 ${styles['cg-home-domain-icon']} bg-${domain.tone}-subtle text-${domain.tone} border border-${domain.tone}-subtle`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">{domain.icon}</svg></div><h3 className="fs-5 fw-semibold mb-2">{domain.title}</h3><p className="text-body-secondary mb-3 small lh-base">{domain.desc}</p><div className="d-flex flex-wrap gap-1">{domain.pills.map(pill => <span key={pill} className="badge rounded-pill fw-medium bg-body-tertiary border cg-badge-neutral">{pill}</span>)}</div></article></div>)}</div></section>

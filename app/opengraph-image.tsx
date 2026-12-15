@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
         <div style={{ display: 'flex', marginTop: '20px', color: '#5f6368', fontSize: '27px' }}>7+ years across modern web, Node.js, and cloud platforms</div>
         <div style={{ display: 'flex', gap: '14px', marginTop: '40px' }}>
           {[
-            ['Angular', '#d93025'], ['React & Next.js', '#1a73e8'], ['Node.js', '#1e8e3e'], ['AWS', '#ea8600']
+            ['Angular', '#d93025'], ['React, Vue & Next.js', '#1a73e8'], ['Node.js', '#1e8e3e'], ['AWS', '#ea8600']
           ].map(([label, color]) => <span key={label} style={{ display: 'flex', padding: '12px 18px', border: `1px solid ${color}`, borderRadius: '999px', color, fontSize: '19px', fontWeight: 600 }}>{label}</span>)}
         </div>
         <div style={{ display: 'flex', width: '100%', height: '6px', marginTop: '48px', borderRadius: '999px', background: 'linear-gradient(90deg, #4285f4 0%, #ea4335 33%, #fbbc04 66%, #34a853 100%)' }} />
