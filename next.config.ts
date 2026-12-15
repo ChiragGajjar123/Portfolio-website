@@ -13,7 +13,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   async redirects() {
-    return [{ source: '/resume.pdf', destination: '/Chirag_Software_Engineer.pdf', permanent: true }]
+    return [
+      { source: '/resume.pdf', destination: '/Chirag_Gajjar_Software_Engineer.pdf', permanent: true },
+      { source: '/Chirag_Software_Engineer.pdf', destination: '/Chirag_Gajjar_Software_Engineer.pdf', permanent: true },
+    ]
   },
 
   async headers() {
@@ -30,7 +33,7 @@ const nextConfig: NextConfig = {
       },
       // Resume PDF
       {
-        source: '/Chirag_Software_Engineer.pdf',
+        source: '/Chirag_Gajjar_Software_Engineer.pdf',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }],
       },
     ]

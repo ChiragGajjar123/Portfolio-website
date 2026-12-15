@@ -48,7 +48,7 @@ export default function ContactForm() {
             <span className="cg-pulse-dot"/>
             <span className="small fw-semibold text-success">Actively Open to Opportunities</span>
           </div>
-          <p className="text-body-secondary small mb-0 lh-base">Available for Software Engineering positions using Angular, React, CSS, Node.js/Express, and high-concurrency Go systems.</p>
+          <p className="text-body-secondary small mb-0 lh-base">Available for Software Engineering positions using Angular, React, CSS, and Node.js/Express.</p>
         </div>
         <section className={`cg-glass-surface rounded-4 p-3 p-sm-4 mb-4 ${styles['cg-contact-details']}`}>
           <h2 className="fs-5 fw-semibold mb-3">Contact Details</h2>
@@ -107,7 +107,7 @@ export default function ContactForm() {
             </div>
             <div className="d-grid min-w-0">
               <h3 className="fs-6 fw-semibold mb-0 text-truncate">{resumeFileName}</h3>
-              <p className="text-body-secondary mb-0 small">Official Curriculum Vitae • 4-Page PDF</p>
+              <p className="text-body-secondary mb-0 small">Official Curriculum Vitae • 3-Page PDF</p>
             </div>
           </div>
           <div className="d-flex gap-2">

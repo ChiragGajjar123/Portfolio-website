@@ -24,7 +24,7 @@ const siteStructuredData = {
       name: 'Chirag Gajjar',
       url: siteUrl,
       jobTitle: 'Software Engineer',
-      description: 'Software engineer with 7+ years of experience in web applications, enterprise SaaS, high-concurrency Go services, and cloud platforms.',
+      description: 'Software engineer with 7+ years of experience in web applications, enterprise SaaS, Node.js services, and cloud platforms.',
       email: `mailto:${email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'Gandhinagar', addressRegion: 'Gujarat', addressCountry: 'IN' },
       sameAs: [linkedinUrl, githubUrl]
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   category: 'Software Engineering',
   keywords: [
     'Chirag Gajjar', 'software engineer', 'software developer', 'Gandhinagar', 'Gujarat', 'India',
-    'Angular developer', 'React developer', 'Next.js developer', 'TypeScript', 'Node.js', 'Go', 'AWS',
-    'frontend engineer', 'full stack engineer', 'high concurrency systems'
+    'Angular developer', 'React developer', 'Next.js developer', 'TypeScript', 'Node.js', 'AWS',
+    'frontend engineer', 'full stack engineer'
   ],
   alternates: { canonical: '/' },
   robots: {
