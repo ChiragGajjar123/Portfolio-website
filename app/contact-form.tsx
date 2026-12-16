@@ -12,6 +12,7 @@ export default function ContactForm() {
   const [state, formAction, isPending] = useActionState(submitContactAction, initialState)
   const [copiedType, setCopiedType] = useState<'email' | 'phone' | ''>('')
   const formRef = useRef<HTMLFormElement>(null)
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     if (state.status === 'success') {
@@ -19,10 +20,16 @@ export default function ContactForm() {
     }
   }, [state])
 
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current)
+  }, [])
+
   async function handleCopy(value: string, type: 'email' | 'phone') {
     try {
+      let copied = false
       if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(value)
+        copied = true
       } else if (typeof document !== 'undefined') {
         const textarea = document.createElement('textarea')
         textarea.value = value
@@ -30,11 +37,16 @@ export default function ContactForm() {
         textarea.className = 'visually-hidden'
         document.body.appendChild(textarea)
         textarea.select()
-        document.execCommand('copy')
+        copied = document.execCommand('copy')
         document.body.removeChild(textarea)
       }
+      if (!copied) return
+      if (copyTimer.current) clearTimeout(copyTimer.current)
       setCopiedType(type)
-      setTimeout(() => setCopiedType(''), 2200)
+      copyTimer.current = setTimeout(() => {
+        setCopiedType('')
+        copyTimer.current = null
+      }, 2200)
     } catch {
       // Graceful fallback
     }

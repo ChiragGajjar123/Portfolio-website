@@ -1,3 +1,5 @@
+'use client'
+
 import styles from './skills-matrix.module.scss'
 import SkillFilters from './skill-filters'
 
@@ -9,9 +11,14 @@ const categories = [
   ['databases', 'Databases & Caching'],
   ['ai', 'AI Acceleration'],
   ['ecommerce', 'E-Commerce']
-]
+] as const
 
-const skillProgressTones: Record<string, string[]> = {
+type SkillDomainId = 'frontend' | 'backend' | 'cloud' | 'databases' | 'ai' | 'ecommerce'
+type SkillProgressTone = 'blue' | 'green' | 'red' | 'yellow'
+type SkillEntry = [name: string, context: string, projects: string]
+type SkillDomain = { id: SkillDomainId; name: string; summary: string; skills: SkillEntry[] }
+
+const skillProgressTones: Record<SkillDomainId, SkillProgressTone[]> = {
   frontend: ['blue', 'blue', 'green', 'yellow', 'blue', 'red'],
   backend: ['green', 'blue', 'yellow', 'red'],
   cloud: ['red', 'yellow', 'blue', 'green', 'blue'],
@@ -20,7 +27,7 @@ const skillProgressTones: Record<string, string[]> = {
   ecommerce: ['green', 'blue', 'yellow'],
 }
 
-const skillDomains = [
+const skillDomains: SkillDomain[] = [
   { id:'frontend', name:'Frontend & Frameworks', summary:'HTML, CSS, SCSS, Bootstrap, Tailwind CSS, JavaScript, TypeScript, Angular, React, Vue, Next.js', skills:[['Angular (Standalone / Signals / SPAs)','Core UI framework at 1center (Salesmate CRM 4+ yrs), Signals, reactive architectures','Salesmate CRM'],['React 19 & Next.js 16 (App Router)','Modern SPAs with Zustand, Recharts, Tailwind CSS v4','CM Expense Tracker, Portfolio'],['Vue 3','Composition API, reactive components, Vue Router','Portfolio, Internal Applications'],['TypeScript & JavaScript (ESNext)','Strict typing, modern asynchronous patterns, generics','All Production Applications'],['Tailwind CSS v4 & SCSS','Design tokens, custom glassmorphism systems, responsive animations','CM Expense Tracker, Salesmate'],['HTML5, CSS3 & Bootstrap','Semantic markup, accessibility, responsive layouts, cross-browser','Infibeam, Lucent, Salesmate']] },
   { id:'backend', name:'Backend, Systems & Protocols', summary:'Node.js, Express 5, WebSockets, RESTful APIs, Docker', skills:[['Node.js & Express 5 (Cluster Mode)','Multi-core cluster scaling, Pino logging, Helmet security, HTTP-only JWTs','CM Expense Tracker API'],['RESTful APIs & Microservices','Clean contract schemas, non-blocking I/O, payload compression, structured logging','CM Expense Tracker, CRM Workflows'],['WebSockets & Real-Time Sync','Real-time state synchronization, event-driven updates, streaming endpoints','CRM Dashboards, Web Applications'],['Docker & Containerization','Multi-stage builds, container isolation, local environment reproducibility','Backend Services']] },
   { id:'cloud', name:'Cloud, DevOps & CI/CD', summary:'AWS, GitHub Actions, Vercel, Netlify, Render', skills:[['AWS SAM & Lambda','Serverless Infrastructure as Code, automated deployment of cloud microservices','Serverless Microservices'],['AWS SES','Transactional password recovery, 6-digit OTP with 60s cooldown limiters','AWS Cloud Applications'],['AWS RDS & API Gateway','Managed relational storage, secure API routing, VPC configuration','PostgreSQL Cloud Deployment'],['GitHub Actions (CI/CD)','Automated test suites, build pipelines, and continuous deployment','All GitHub Repositories'],['Vercel, Amplify, Netlify, Render','Production edge deployments, environment variable isolation','React & Next.js Apps']] },
@@ -40,7 +47,8 @@ export function SkillsMatrix({
 }: {
   searchParams?: { category?: string }
 }) {
-  const category = (typeof searchParams?.category === 'string' && searchParams.category) || 'all'
+  const requestedCategory = (typeof searchParams?.category === 'string' && searchParams.category) || 'all'
+  const category = categories.some(([id]) => id === requestedCategory) ? requestedCategory : 'all'
   const visible = skillDomains.filter(domain => category === 'all' || domain.id === category)
   const filterOptions = categories.map(([id, label]) => ({
     id,
