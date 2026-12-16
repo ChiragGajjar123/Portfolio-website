@@ -1,3 +1,5 @@
+import 'server-only'
+
 import { createHash } from 'node:crypto'
 import { email as recipientEmail, siteUrl } from '../site-config'
 

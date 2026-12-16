@@ -1,11 +1,8 @@
-import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import InteractiveSectionContent from '../interactive-section-content'
-import { AboutContent, ExperienceContent } from '../section-content'
 import StructuredData from '../structured-data'
+import SectionPageContent from '../section-page-content'
 import { siteUrl, ogImage } from '../site-config'
-import styles from './page.module.scss'
 
 const sectionSlugs = ['about', 'skills', 'projects', 'experience', 'contact'] as const
 type SectionSlug = (typeof sectionSlugs)[number]
@@ -106,5 +103,13 @@ export default async function SectionPage({
       }
     ]
   }
-  return <><StructuredData data={structuredData}/><div className="pt-5"><div className="container"><div className={`text-center mb-5 mx-auto col-lg-8 ${section === 'skills' ? styles['cg-section-skills-intro'] : ''} ${section === 'experience' ? styles['cg-section-experience-intro'] : ''}`}><span className={`badge rounded-pill px-3 py-1 mb-3 fw-medium bg-primary-subtle text-primary-emphasis border border-primary-subtle text-uppercase ${section === 'experience' ? styles['cg-section-experience-eyebrow'] : ''} ${section === 'contact' ? styles['cg-section-contact-eyebrow'] : ''}`}>{page.eyebrow}</span><h1 className="fw-bold mb-3">{page.title}</h1><p className="text-body-secondary small lh-base">{page.intro}</p></div>{section === 'contact' || section === 'projects' || section === 'skills' ? <Suspense fallback={null}><InteractiveSectionContent section={section}/></Suspense> : section === 'about' ? <AboutContent/> : <ExperienceContent/>}</div></div></>
+  return (
+    <>
+      <StructuredData data={structuredData}/>
+      <SectionPageContent
+        section={section}
+        page={{ title: page.title, eyebrow: page.eyebrow, intro: page.intro }}
+      />
+    </>
+  )
 }

@@ -1,4 +1,5 @@
-// Static footer — server component so it stays out of the client JS bundle.
+'use client'
+
 import Link from 'next/link'
 import styles from './footer.module.scss'
 import { email, phoneDisplay, phoneHref, linkedinUrl, githubReposUrl, navLinks, resumeUrl, resumeFileName } from './site-config'

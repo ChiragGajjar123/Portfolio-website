@@ -1,6 +1,7 @@
 'use client'
 
 import styles from './skills-matrix.module.scss'
+import { useEffect, useState } from 'react'
 import SkillFilters from './skill-filters'
 
 const categories = [
@@ -42,12 +43,19 @@ const architecture = [
   ['Process Scaling','Cluster Mode Multi-Core Express 5 Scaling','Multi-core process scaling on Node.js Express 5 with Pino logging, Helmet security, HTTP-only cookie JWTs, and Redis-backed rate limiting.','Express 5 • Cluster Mode • Redis • Mongoose','warning']
 ]
 
-export function SkillsMatrix({
-  searchParams,
-}: {
-  searchParams?: { category?: string }
-}) {
-  const requestedCategory = (typeof searchParams?.category === 'string' && searchParams.category) || 'all'
+export function SkillsMatrix() {
+  const [requestedCategory, setRequestedCategory] = useState('all')
+
+  useEffect(() => {
+    const syncCategoryFromUrl = () => {
+      setRequestedCategory(new URLSearchParams(window.location.search).get('category') ?? 'all')
+    }
+
+    syncCategoryFromUrl()
+    window.addEventListener('popstate', syncCategoryFromUrl)
+    return () => window.removeEventListener('popstate', syncCategoryFromUrl)
+  }, [])
+
   const category = categories.some(([id]) => id === requestedCategory) ? requestedCategory : 'all'
   const visible = skillDomains.filter(domain => category === 'all' || domain.id === category)
   const filterOptions = categories.map(([id, label]) => ({
@@ -60,7 +68,7 @@ export function SkillsMatrix({
 
   return (
     <div>
-      <SkillFilters category={category} options={filterOptions} />
+      <SkillFilters category={category} options={filterOptions} onCategoryChange={setRequestedCategory} />
       <div className="d-flex flex-column gap-4 mb-5">
         {visible.map(domain => (
           <section key={domain.id} className={`cg-glass-surface rounded-4 p-4 ${styles['cg-skill-domain']} ${styles[`cg-skill-domain-${domain.id}`]}`}>

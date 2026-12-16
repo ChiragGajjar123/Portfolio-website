@@ -12,9 +12,11 @@ type SkillFilterOption = {
 export default function SkillFilters({
   category,
   options,
+  onCategoryChange,
 }: {
   category: string
   options: SkillFilterOption[]
+  onCategoryChange: (category: string) => void
 }) {
   return (
     <div className="d-flex flex-wrap justify-content-center gap-2 mt-2 mb-5">
@@ -27,6 +29,7 @@ export default function SkillFilters({
             key={id}
             scroll={false}
             href={targetHref}
+            onClick={() => onCategoryChange(id)}
             className={`btn btn-sm rounded-pill fw-medium px-3 text-decoration-none cg-button-filter btn-outline-secondary ${isActive ? styles['cg-skill-filter-active'] : ''}`}
           >
             {label}

@@ -35,26 +35,30 @@ const projectCategories = [
   ['ecommerce','E-Commerce']
 ] as const
 
-export function ProjectsMatrix({
-  searchParams,
-}: {
-  searchParams?: { category?: string; search?: string }
-}) {
-  const category = (typeof searchParams?.category === 'string' && searchParams.category) || 'all'
-  const query = (typeof searchParams?.search === 'string' && searchParams.search) || ''
-  const [search, setSearch] = useState(query)
-  const [lastQuery, setLastQuery] = useState(query)
+export function ProjectsMatrix() {
+  const [category, setCategory] = useState('all')
+  const [search, setSearch] = useState('')
+  const [isReady, setIsReady] = useState(false)
   const searchInput = useRef<HTMLInputElement>(null)
   const router = useRouter()
   const pathname = usePathname()
   const safeCategory = projectCategories.some(([id]) => id === category) ? category : 'all'
 
-  if (query !== lastQuery) {
-    setLastQuery(query)
-    setSearch(query)
-  }
+  useEffect(() => {
+    const syncFiltersFromUrl = () => {
+      const params = new URLSearchParams(window.location.search)
+      setCategory(params.get('category') ?? 'all')
+      setSearch(params.get('search') ?? '')
+      setIsReady(true)
+    }
+
+    syncFiltersFromUrl()
+    window.addEventListener('popstate', syncFiltersFromUrl)
+    return () => window.removeEventListener('popstate', syncFiltersFromUrl)
+  }, [])
 
   useEffect(() => {
+    if (!isReady) return
     const timer = window.setTimeout(() => {
       const params = new URLSearchParams()
       if (safeCategory !== 'all') params.set('category', safeCategory)
@@ -67,7 +71,7 @@ export function ProjectsMatrix({
     }, 250)
 
     return () => window.clearTimeout(timer)
-  }, [pathname, router, safeCategory, search])
+  }, [isReady, pathname, router, safeCategory, search])
 
   const visible = projectRows.filter(
     project =>
@@ -90,6 +94,7 @@ export function ProjectsMatrix({
                 key={id}
                 scroll={false}
                 href={targetHref}
+                onClick={() => setCategory(id)}
                 className={`btn btn-sm rounded-pill fw-medium px-3 text-decoration-none cg-button-filter ${isActive ? 'btn-primary bg-primary-subtle text-primary-emphasis border-primary-subtle' : 'btn-outline-secondary'}`}
               >
                 {label}

@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { ResumeIcon, DownloadIcon } from './icons'
 import { email, phoneDisplay, phoneHref, resumeUrl, resumeFileName } from './site-config'

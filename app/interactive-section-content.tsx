@@ -1,25 +1,18 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-import ContactForm from './contact-form'
-import { ProjectsMatrix } from './projects-matrix'
-import { SkillsMatrix } from './skills-matrix'
+import dynamic from 'next/dynamic'
+
+const ContactForm = dynamic(() => import('./contact-form'), { loading: () => null })
+const ProjectsMatrix = dynamic(() => import('./projects-matrix').then(module => module.ProjectsMatrix), { loading: () => null })
+const SkillsMatrix = dynamic(() => import('./skills-matrix').then(module => module.SkillsMatrix), { loading: () => null })
 
 export default function InteractiveSectionContent({
   section,
 }: {
   section: string
 }) {
-  const searchParams = useSearchParams()
   if (section === 'contact') return <ContactForm />
-  if (section === 'projects') {
-    const category = searchParams.get('category') ?? undefined
-    const search = searchParams.get('search') ?? undefined
-    return <ProjectsMatrix searchParams={{ category, search }} />
-  }
-  if (section === 'skills') {
-    const category = searchParams.get('category') ?? undefined
-    return <SkillsMatrix searchParams={{ category }} />
-  }
+  if (section === 'projects') return <ProjectsMatrix />
+  if (section === 'skills') return <SkillsMatrix />
   return null
 }
