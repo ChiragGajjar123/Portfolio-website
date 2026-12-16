@@ -23,7 +23,7 @@
   color: var(--cg-skill-filter-count-active-color);
 }
 
-:global(a.cg-button-filter).cg-skill-filter-active {
+:global(.cg-button-filter).cg-skill-filter-active {
   --cg-skill-filter-active-background: var(--cg-google-blue-container);
   --cg-skill-filter-active-border: rgba(var(--cg-google-blue-rgb), 0.25);
   --cg-skill-filter-active-color: var(--cg-google-blue);
@@ -33,8 +33,8 @@
   color: var(--cg-skill-filter-active-color);
 }
 
-:global(a.cg-button-filter).cg-skill-filter-active:hover,
-:global(a.cg-button-filter).cg-skill-filter-active:focus-visible {
+:global(.cg-button-filter).cg-skill-filter-active:hover,
+:global(.cg-button-filter).cg-skill-filter-active:focus-visible {
   background-color: var(--cg-skill-filter-active-background);
   border-color: var(--cg-skill-filter-active-border);
   color: var(--cg-skill-filter-active-color);

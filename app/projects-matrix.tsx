@@ -1,8 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
 import { projectLinks, type ProjectId } from './project-links'
 import styles from './projects-matrix.module.scss'
 
@@ -40,8 +38,6 @@ export function ProjectsMatrix() {
   const [search, setSearch] = useState('')
   const [isReady, setIsReady] = useState(false)
   const searchInput = useRef<HTMLInputElement>(null)
-  const router = useRouter()
-  const pathname = usePathname()
   const safeCategory = projectCategories.some(([id]) => id === category) ? category : 'all'
 
   useEffect(() => {
@@ -64,22 +60,23 @@ export function ProjectsMatrix() {
       if (safeCategory !== 'all') params.set('category', safeCategory)
       if (search.trim()) params.set('search', search.trim())
       const queryString = params.toString()
-      const target = queryString ? `${pathname}?${queryString}` : pathname
+      const target = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname
       if (`${window.location.pathname}${window.location.search}` !== target) {
-        router.replace(target, { scroll: false })
+        window.history.replaceState(null, '', target)
       }
     }, 250)
 
     return () => window.clearTimeout(timer)
-  }, [isReady, pathname, router, safeCategory, search])
+  }, [isReady, safeCategory, search])
 
+  const normalizedSearch = search.trim().toLowerCase()
   const visible = projectRows.filter(
     project =>
       (safeCategory === 'all' || project.category === safeCategory) &&
-      (!search.trim() ||
+      (!normalizedSearch ||
         `${project.title} ${project.stack} ${project.overview} ${project.tags.join(' ')} ${project.achievements.join(' ')}`
           .toLowerCase()
-          .includes(search.trim().toLowerCase()))
+          .includes(normalizedSearch))
   )
 
   return (
@@ -88,17 +85,29 @@ export function ProjectsMatrix() {
         <div className="d-flex flex-wrap gap-2">
           {projectCategories.map(([id, label]) => {
             const isActive = safeCategory === id
-            const targetHref = `/projects?category=${id}${search ? `&search=${encodeURIComponent(search)}` : ''}`
             return (
-              <Link
+              <button
                 key={id}
-                scroll={false}
-                href={targetHref}
-                onClick={() => setCategory(id)}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => {
+                  const params = new URLSearchParams(window.location.search)
+                  if (id === 'all') params.delete('category')
+                  else params.set('category', id)
+                  if (search.trim()) params.set('search', search.trim())
+                  else params.delete('search')
+
+                  const queryString = params.toString()
+                  const target = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname
+                  if (`${window.location.pathname}${window.location.search}` !== target) {
+                    window.history.pushState(null, '', target)
+                  }
+                  setCategory(id)
+                }}
                 className={`btn btn-sm rounded-pill fw-medium px-3 text-decoration-none cg-button-filter ${isActive ? 'btn-primary bg-primary-subtle text-primary-emphasis border-primary-subtle' : 'btn-outline-secondary'}`}
               >
                 {label}
-              </Link>
+              </button>
             )
           })}
         </div>
